@@ -159,7 +159,10 @@ return {
         denols = {},
         taplo = {}, -- toml
         ansiblels = {},
-        mypy = {}
+        mypy = {},
+        ginko_ls = {
+          filetypes = { 'dts', 'dtsi' },
+        }, -- dts
       }
 
       -- Ensure the servers and tools above are installed
@@ -201,6 +204,7 @@ return {
 
       -- Manual entries for those which are not handled by mason
       vim.lsp.enable 'dartls'
+      vim.lsp.enable 'vhdl_ls'
       vim.lsp.enable 'ocamells'
       vim.lsp.config('dartls', {
         flags = {

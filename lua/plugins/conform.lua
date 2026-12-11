@@ -40,6 +40,7 @@ M.init = function()
           html = { 'prettier' },
           ocaml = { 'ocamlformat' },
           yaml = { 'prettier' },
+          vhdl = { 'vsg' },
 
           -- Conform can also run multiple formatters sequentially
           -- python = { "isort", "black" },
@@ -60,6 +61,12 @@ M.init = function()
               '$FILENAME',
             },
             stdin = false,
+          },
+          vsg = {
+            command = 'vsg',
+            args = { '--fix', '-f', '$FILENAME', '-c', vim.fn.getcwd() .. '/vsg_config.yaml' },
+            stdin = false, -- vsg edits the file, so conform passes a temp file
+            exit_codes = { 0, 1 }, -- vsg exits 1 when unfixable violations remain
           },
         },
       },
